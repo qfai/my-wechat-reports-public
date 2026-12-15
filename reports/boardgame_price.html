@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>桌游价格表 · 14 款实拍</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f6f4ec;color:#173c34;font:16px/1.5 system-ui,"Microsoft YaHei",sans-serif}
+header,main,footer{width:min(1190px,92%);margin:auto}
+header{display:flex;align-items:center;gap:20px;padding:44px 0 26px}
+header svg{width:68px;flex:none;transform:rotate(-10deg)}
+h1,h2,p,dl,dd{margin:0}
+h1{font-size:clamp(28px,4vw,42px);letter-spacing:.05em}
+header p,footer,article p,dt{color:#586d64;font-size:14px}
+main{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:24px}
+article{background:#fff;border:1px solid #dedfd5;border-radius:20px;overflow:hidden;box-shadow:0 5px 14px #283c3010;display:flex;flex-direction:column}
+button{font:inherit;cursor:pointer;border:none}
+.photo{position:relative;padding:0;display:block;width:100%;aspect-ratio:1.4;background:#e8e6dd;cursor:zoom-in;overflow:hidden}
+.photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 32%}
+.photo span,.photo svg{position:absolute;top:14px;background:#15332de0;color:white;border-radius:20px}
+.photo span{left:14px;padding:4px 12px;font:bold 14px/22px monospace}
+.photo svg{right:14px;width:32px;padding:7px}
+.photo:hover svg,.photo:focus-visible svg{background:#b9411e}
+section{padding:18px 20px 20px;flex:1;display:flex;flex-direction:column}
+.title{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+h2{font-size:20px}
+b{font-size:23px;color:#b33e16;white-space:nowrap}
+small{font-size:14px}
+article p{margin:4px 0 18px}
+dl{margin-top:auto;border-top:1px dashed #d3dad3;padding-top:14px;display:grid;grid-template-columns:1fr 1fr 1.35fr;text-align:center}
+dl div+div{border-left:1px solid #e0e6df}
+dt{font-size:12px}
+dd{font-weight:650;font-size:15px}
+footer{padding:26px 0 44px}
+dialog{padding:0;border:none;background:none;color:white;max-width:96vw;max-height:96dvh}
+dialog::backdrop{background:#071612ef}
+dialog img{display:block;max-width:94vw;max-height:81dvh;margin:auto;border-radius:10px}
+dialog div{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-top:10px}
+dialog button{padding:9px 18px;border-radius:24px;white-space:nowrap;color:#173c34;background:white}
+body:has(dialog[open]){overflow:hidden}
+@media(max-width:550px){header{padding:26px 0 20px;gap:14px}header svg{width:46px}main{gap:16px}section{padding:14px}header p{font-size:13px}}
+</style>
+<header>
+  <svg viewBox="0 0 64 64" aria-hidden="true" fill="#fff5d5">
+    <rect width="64" height="64" rx="15" fill="#17614f"/>
+    <circle cx="17" cy="17" r="5"/><circle cx="47" cy="17" r="5"/>
+    <circle cx="32" cy="32" r="6" fill="#ffad62"/>
+    <circle cx="17" cy="47" r="5"/><circle cx="47" cy="47" r="5"/>
+  </svg>
+  <div><h1>桌游价格表</h1><p>14 款桌游 · 点击照片查看大图</p></div>
+</header>
+<main></main>
+<footer>价格单位为人民币。建议年龄和时长供选购参考，不同版本的规则与人数请以实物说明书为准。</footer>
+<dialog aria-labelledby="caption">
+  <img alt="">
+  <div><strong id="caption"></strong><button autofocus>关闭 ×</button></div>
+</dialog>
+<script>
+const games = [
+  ['杰克先生','Mr. Jack · 基础版含扩展',60,9,'2',30],
+  ['妙不可言 1+2+3','Dixit Odyssey · 按奥德赛版参考',20,8,'3–12',30],
+  ['车票之旅：卡牌版','Ticket to Ride: The Card Game',25,8,'2–4',30],
+  ['现代艺术','Modern Art',45,10,'3–5',45],
+  ['模型卡坦','两盒合售 · 按卡坦基础版参考',75,10,'3–4','60–90'],
+  ['农场三姐妹','Three Sisters',40,14,'1–4','30–60'],
+  ['三国杀','按盒出售 · 游玩参数参考标准版',25,15,'2–10','20–40','/盒'],
+  ['小心摸鱼别被抓','八尺仟 · 年龄和时长为选玩估计，非官方标注',50,12,'2–4','约 30'],
+  ['幽暗城暴君','Tyrants of the Underdark',99,14,'2–4',90],
+  ['富饶之城','Citadels · 基础版 2–7 人，含暗黑之城扩展可至 8 人',20,10,'2–7','20–60'],
+  ['Twilight Inscription','暮光帝国系列 · 英文版',120,14,'1–8','90–120'],
+  ['50迷踪·邪神篇三部曲','亡者灵摆、白色永眠、邪神末途 · 每部单独计时',75,18,'1–5',90],
+  ['SDGs 产业规划大师','Industrial Planner · 按每人约 30 分钟估算',200,8,'2–4','60–120'],
+  ['涂鸦：画地为牢','Doodle Dungeon',49,10,'2–4','45–60']
+];
+const viewer = document.querySelector('dialog');
+const full = viewer.querySelector('img');
+viewer.querySelector('button').onclick = () => viewer.close();
+viewer.onclick = event => {
+  if (event.target === viewer || event.target === full) viewer.close();
+};
+games.forEach(([name,note,price,age,players,time,unit=''],index) => {
+  const id = index + 1;
+  const card = document.createElement('article');
+  card.innerHTML = `
+    <button class="photo" aria-label="放大${name}实拍图">
+      <img src="${id}.jpg" alt="${name}实拍" loading="${id <= 3 ? 'eager' : 'lazy'}">
+      <span>${String(id).padStart(2,'0')}</span>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <circle cx="10" cy="10" r="7"/><path d="M10 6v8M6 10h8M15 15l7 7"/>
+      </svg>
+    </button>
+    <section>
+      <div class="title"><h2>${name}</h2><b>¥${price}<small>${unit}</small></b></div>
+      <p>${note}</p>
+      <dl>
+        <div><dt>建议年龄</dt><dd>${age} 岁+</dd></div>
+        <div><dt>游玩人数</dt><dd>${players} 人</dd></div>
+        <div><dt>${id === 12 ? '每部时长' : '单局时长'}</dt><dd>${time} 分钟</dd></div>
+      </dl>
+    </section>`;
+  card.querySelector('button').onclick = () => {
+    full.src = `${id}.jpg`;
+    full.alt = `${name}实拍大图`;
+    viewer.querySelector('strong').textContent = `${name} · ¥${price}${unit}`;
+    viewer.showModal();
+  };
+  document.querySelector('main').append(card);
+});
+</script>
+</html>
